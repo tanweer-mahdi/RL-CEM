@@ -1,0 +1,25 @@
+algorithm:
+  name: "cem"
+  population_size: 50
+  elite_fraction: 0.2
+  max_iterations: 100
+
+environment:
+  name: "CartPole-v1"
+  max_episode_steps: 500
+  seed: 42
+  normalize_rewards: false
+
+model:
+  hidden_sizes: [64, 32]
+  activation: "relu"
+
+training:
+  device: "auto"  # auto, cpu, cuda, mps
+  save_frequency: 10
+  eval_frequency: 5
+  num_eval_episodes: 10
+
+logging:
+  use_tensorboard: true
+  log_frequency: 1
