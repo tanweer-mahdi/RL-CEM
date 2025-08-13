@@ -1,0 +1,24 @@
+algorithm:
+  name: "tabular_fl"
+  gamma: 0.9
+  alpha: 0.2
+
+environment:
+  name: "FrozenLake-v1"
+  max_episode_steps: 500
+  seed: 42
+
+model:
+  hidden_sizes: [128, 256]
+  activation: "relu"
+
+training:
+  device: "auto"
+  batch_size: 64
+  save_frequency: 5
+  eval_frequency: 5
+  num_eval_episodes: 5
+
+logging:
+  use_tensorboard: true
+  log_frequency: 1

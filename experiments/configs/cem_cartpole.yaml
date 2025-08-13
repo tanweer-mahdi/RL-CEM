@@ -1,7 +1,6 @@
 algorithm:
   name: "cem"
-  population_size: 20
-  elite_fraction: 0.3
+  percentile: 70
   max_iterations: 50
 
 environment:
@@ -10,11 +9,12 @@ environment:
   seed: 42
 
 model:
-  hidden_sizes: [32, 16]
+  hidden_sizes: [128, 256]
   activation: "relu"
 
 training:
   device: "auto"
+  batch_size: 64
   save_frequency: 5
   eval_frequency: 5
   num_eval_episodes: 5

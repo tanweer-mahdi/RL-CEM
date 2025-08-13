@@ -2,6 +2,8 @@ import random
 import numpy as np
 import torch
 from typing import Optional
+import yaml
+from pathlib import Path
 
 
 def set_seed(seed: int = 42):
@@ -25,3 +27,9 @@ def get_device(prefer_cuda: bool = True) -> torch.device:
         return torch.device('mps')
     else:
         return torch.device('cpu')
+    
+def load_config(config_path):
+    """Load YAML configuration file."""
+    with open(config_path, 'r') as file:
+        config = yaml.safe_load(file)
+    return config
